@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>blck-snwmn/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep satori at 0.35.1 until https://github.com/vercel/satori/issues/878 is fixed. satori/standalone fails on Cloudflare Workers, and 0.35.2+ inlines the HarfBuzz wasm, so the harfbuzzjs alias shim no longer applies and runtime wasm compilation is disallowed on Workers.",
+      "matchPackageNames": ["satori"],
+      "enabled": false
+    }
   ]
 }
