@@ -18,9 +18,7 @@ const alias = Object.entries(wranglerConfig.alias ?? {})
 export default defineConfig({
   plugins: [
     cloudflareTest({
-      experimental: {
-        newConfig: true,
-      },
+      config: true,
     }),
     woffDataPlugin(),
   ],
