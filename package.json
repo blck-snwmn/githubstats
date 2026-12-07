@@ -33,7 +33,7 @@
 		"@vitest/ui": "5.1.2",
 		"cf": "1.0.0-rc.6",
 		"jsdom": "31.0.1",
-		"oxfmt": "0.80.0",
+		"oxfmt": "0.81.0",
 		"oxlint": "1.95.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"typescript": "7.0.2",
