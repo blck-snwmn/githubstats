@@ -1,9 +1,9 @@
 import satori, { init } from "satori/standalone";
-import yogaWasm from "satori/yoga.wasm";
+import layoutWasm from "satori/layout.wasm";
 import type { JSXNode, FC } from "hono/jsx";
 import type { FontData } from "./font-loader";
 
-const yogaReady = init(yogaWasm);
+const layoutReady = init(layoutWasm);
 
 /**
  * Options for SVG generation using Satori
@@ -30,7 +30,7 @@ export async function generateSVG(
   component: JSXNode | ReturnType<FC>,
   options: SatoriSVGOptions,
 ): Promise<string> {
-  await yogaReady;
+  await layoutReady;
 
   const { width, height, fonts } = options;
 

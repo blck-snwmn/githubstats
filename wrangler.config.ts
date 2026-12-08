@@ -3,6 +3,7 @@ import { defineWranglerConfig, type WranglerConfig } from "wrangler/experimental
 export const wranglerConfig = {
   alias: {
     harfbuzzjs: "./src/shared/lib/harfbuzz-worker.ts",
+    "harfbuzzjs/dist/harfbuzz.js": "./node_modules/harfbuzzjs/dist/harfbuzz.js",
   },
   define: {
     "process.versions.node": "undefined",

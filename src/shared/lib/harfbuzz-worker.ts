@@ -1,5 +1,14 @@
-import createHarfBuzz from "harfbuzzjs/hb.js";
-import harfbuzzWasm from "harfbuzzjs/hb.wasm";
+// Satori bundles its own harfbuzzjs build, which compiles WASM at runtime and
+// registers JS callbacks with `addFunction`. Cloudflare Workers disallow both,
+// so patches/satori*.patch makes Satori import "harfbuzzjs" instead, and the
+// Wrangler alias points that import here. This module instantiates the
+// prebuilt harfbuzz.wasm and binds the C exports Satori needs directly.
+//
+// harfbuzzjs 1.x exports only its high-level API (which uses `addFunction`)
+// and the .wasm files, so the raw Emscripten loader is reached through an
+// alias to its file path.
+import createHarfBuzz from "harfbuzzjs/dist/harfbuzz.js";
+import harfbuzzWasm from "harfbuzzjs/dist/harfbuzz.wasm";
 
 /* eslint-disable no-underscore-dangle -- Emscripten exposes C functions with leading underscores. */
 

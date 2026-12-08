@@ -48,13 +48,13 @@ interface HarfBuzzModuleOptions {
   ): WebAssembly.Exports;
 }
 
-declare module "harfbuzzjs/hb.js" {
+declare module "harfbuzzjs/dist/harfbuzz.js" {
   const createHarfBuzz: (module: HarfBuzzModuleOptions) => Promise<HarfBuzzEmscriptenModule>;
 
   export default createHarfBuzz;
 }
 
-declare module "harfbuzzjs/hb.wasm" {
+declare module "harfbuzzjs/dist/harfbuzz.wasm" {
   const harfbuzzWasm: WebAssembly.Module;
 
   export default harfbuzzWasm;

@@ -21,9 +21,14 @@ export default defineConfig({
 		},
 	},
 	resolve: {
-		alias: {
-			'@': '/src',
-			'satori/yoga.wasm': resolve(process.cwd(), 'src/test-utils/yoga-wasm.ts'),
-		},
+		// Exact-match aliases mirroring wrangler.config.ts, plus Node stand-ins for
+		// the CompiledWasm modules that Wrangler provides in the Worker bundle.
+		alias: [
+			{ find: /^@\//, replacement: '/src/' },
+			{ find: /^satori\/layout\.wasm$/, replacement: resolve(process.cwd(), 'src/test-utils/layout-wasm.ts') },
+			{ find: /^harfbuzzjs\/dist\/harfbuzz\.wasm$/, replacement: resolve(process.cwd(), 'src/test-utils/harfbuzz-wasm.ts') },
+			{ find: /^harfbuzzjs\/dist\/harfbuzz\.js$/, replacement: resolve(process.cwd(), 'node_modules/harfbuzzjs/dist/harfbuzz.js') },
+			{ find: /^harfbuzzjs$/, replacement: resolve(process.cwd(), 'src/shared/lib/harfbuzz-worker.ts') },
+		],
 	},
 });
