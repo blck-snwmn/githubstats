@@ -27,7 +27,7 @@
 		"satori": "0.35.1"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "1.10.2",
+		"@cloudflare/vitest-plugin": "1.10.3",
 		"@testing-library/react": "16.3.3",
 		"@types/node": "26.6.11",
 		"@vitest/ui": "5.1.2",
