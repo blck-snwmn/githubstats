@@ -1,5 +1,5 @@
-declare module "satori/yoga.wasm" {
-  const yogaWasm: WebAssembly.Module;
+declare module "satori/layout.wasm" {
+  const layoutWasm: WebAssembly.Module;
 
-  export default yogaWasm;
+  export default layoutWasm;
 }

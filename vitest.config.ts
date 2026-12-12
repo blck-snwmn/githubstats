@@ -23,7 +23,7 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'@': '/src',
-			'satori/yoga.wasm': resolve(process.cwd(), 'src/test-utils/yoga-wasm.ts'),
+			'satori/layout.wasm': resolve(process.cwd(), 'src/test-utils/layout-wasm.ts'),
 		},
 	},
 });
