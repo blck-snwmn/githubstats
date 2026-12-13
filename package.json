@@ -21,7 +21,7 @@
 		"test:coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@fontsource/inter": "5.3.0",
+		"@fontsource/inter": "5.3.1",
 		"harfbuzzjs": "0.10.3",
 		"hono": "4.13.23",
 		"satori": "0.35.1"
