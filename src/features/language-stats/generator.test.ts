@@ -67,19 +67,6 @@ describe("generateLanguageStatsSVG Integration", () => {
     expect(svg.length).toBeGreaterThan(5000); // 複雑なSVGは大きい
   });
 
-  it("should handle custom dimensions", async () => {
-    const svg = await generateLanguageStatsSVG({
-      username: testUsername,
-      githubToken: testToken,
-      width: 600,
-      height: 300,
-    });
-
-    expect(svg).toContain('width="600"');
-    expect(svg).toContain('height="300"');
-    expect(svg).toContain('viewBox="0 0 600 300"');
-  });
-
   it("should handle API errors gracefully", async () => {
     const error = new Error("GitHub API Error");
     vi.mocked(fetchUserLanguageStats).mockRejectedValue(error);

@@ -14,3 +14,14 @@ describe("Satori in workerd", () => {
     expect(svg).toContain("<path");
   });
 });
+
+describe("Hand-built language card in workerd", () => {
+  it("renders without Satori", async () => {
+    const { renderLanguageStatsSVG } =
+      await import("../../src/features/language-stats/components/language-stats-svg");
+    const svg = renderLanguageStatsSVG([{ language: "C++", value: 1, percentage: 100 }]);
+
+    expect(svg).toMatch(/^<svg[^>]*>/);
+    expect(svg).toContain("<circle");
+  });
+});
