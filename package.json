@@ -29,7 +29,7 @@
 	"devDependencies": {
 		"@cloudflare/vitest-plugin": "1.11.1",
 		"@testing-library/react": "16.3.3",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"@vitest/ui": "5.1.2",
 		"cf": "1.0.0",
 		"jsdom": "31.0.1",
