@@ -43,7 +43,7 @@ describe("ProgressBar SVG Output", () => {
     // 各セグメントの色が含まれている
     expect(svg).toContain("#3178c6");
     expect(svg).toContain("#f1e05a");
-    expect(svg).toContain("#00ADD8");
+    expect(svg.toLowerCase()).toContain("#00add8");
   });
 
   it("should handle custom height", async () => {
@@ -68,7 +68,7 @@ describe("ProgressBar SVG Output", () => {
   it("should handle percentage overflow gracefully", async () => {
     const svg = await renderToSVG(<ProgressBar percentage={150} color="#3178c6" />);
 
-    // SVGが正常に生成される（Satoriが150%をどう扱うかに依存）
+    // SVGが正常に生成される（150%をどう扱うかはレンダラーに依存）
     expect(svg).toContain("<svg");
     expect(svg).toContain("#3178c6");
   });

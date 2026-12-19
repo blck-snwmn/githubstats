@@ -1,9 +1,9 @@
-// Font loader for Satori SVG generation
+// Font loader for SVG generation
 
 import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff";
 import inter700 from "@fontsource/inter/files/inter-latin-700-normal.woff";
 
-// Satori font weight type
+// Font weight type
 export type FontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
 
 export interface FontData {
@@ -36,5 +36,5 @@ export async function loadInterBold(): Promise<FontData> {
 // Load all Inter fonts (regular and bold)
 export async function loadInterFonts(): Promise<FontData[]> {
   const [regular, bold] = await Promise.all([loadInterRegular(), loadInterBold()]);
-  return [bold, regular]; // Bold first for Satori's font matching
+  return [bold, regular];
 }

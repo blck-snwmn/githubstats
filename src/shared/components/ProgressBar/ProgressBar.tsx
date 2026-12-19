@@ -36,6 +36,8 @@ export function ProgressBar({
             style={{
               width: `${pct}%`,
               height: `${height}px`,
+              // Keep each segment at its share; the gaps overflow and are clipped (as Satori did).
+              flexShrink: 0,
               backgroundColor: colors[index] || colors[0],
               marginLeft: index > 0 ? `${segmentGap}px` : "0",
             }}

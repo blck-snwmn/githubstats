@@ -1,26 +1,21 @@
-import satori, { init } from "satori/standalone";
-import yogaWasm from "satori/yoga.wasm";
+import { renderSvg } from "takumi-js";
 import type { JSXNode, FC } from "hono/jsx";
 import type { FontData } from "./font-loader";
 
-const yogaReady = init(yogaWasm);
-
 /**
- * Options for SVG generation using Satori
+ * Options for SVG generation using Takumi
  */
-export interface SatoriSVGOptions {
+export interface SVGOptions {
   width: number;
   height: number;
   fonts: FontData | FontData[];
 }
 
 /**
- * Generate SVG from JSX component using Satori
+ * Generate SVG from a Hono JSX component using Takumi
  *
- * This is a shared wrapper around Satori that provides:
- * - Consistent error handling
- * - Type safety
- * - Default values
+ * Takumi draws text as glyph outlines (<path>), so the image looks the same
+ * whatever fonts the viewer has, as it did with Satori.
  *
  * @param component JSX component to render as SVG (JSXNode or FC return value)
  * @param options SVG generation options
@@ -28,23 +23,18 @@ export interface SatoriSVGOptions {
  */
 export async function generateSVG(
   component: JSXNode | ReturnType<FC>,
-  options: SatoriSVGOptions,
+  options: SVGOptions,
 ): Promise<string> {
-  await yogaReady;
-
   const { width, height, fonts } = options;
 
-  // Ensure fonts is always an array for Satori
-  const fontArray = Array.isArray(fonts) ? fonts : [fonts];
-
   try {
-    const svg = await satori(toSatoriNode(component), {
+    return await renderSvg(toTakumiInput(component), {
       width,
       height,
-      fonts: fontArray,
+      fonts: Array.isArray(fonts) ? fonts : [fonts],
+      // Cards contain no emoji; never fetch emoji images from the network.
+      emoji: false,
     });
-
-    return svg;
   } catch (error) {
     console.error("Failed to generate SVG:", error);
     throw new Error("SVG generation failed", { cause: error });
@@ -52,10 +42,8 @@ export async function generateSVG(
 }
 
 /**
- * Interop boundary between Hono's JSX runtime and Satori, which expects
- * React-shaped nodes. The two trees are structurally compatible at runtime,
- * so this is the single place that bridges them.
+ * Takumi reads Hono JSX as the HTML that Hono renders it to.
  */
-function toSatoriNode(node: JSXNode | ReturnType<FC>): Parameters<typeof satori>[0] {
+function toTakumiInput(node: JSXNode | ReturnType<FC>): Parameters<typeof renderSvg>[0] {
   return node;
 }
