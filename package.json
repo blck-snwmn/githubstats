@@ -10,6 +10,8 @@
 		"dev": "cf dev",
 		"deploy": "cf deploy --mode production",
 		"cf-typegen": "cf workers types",
+		"glyphs": "node scripts/generate-glyph-table.mjs",
+		"glyphs:check": "node scripts/generate-glyph-table.mjs --check",
 		"lint": "oxlint --deny-warnings .",
 		"lint:fix": "oxlint --deny-warnings . --fix",
 		"fmt": "oxfmt --write src/ tests/ vitest.workerd.config.ts cloudflare.config.ts wrangler.config.ts",
