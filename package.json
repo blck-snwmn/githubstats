@@ -24,7 +24,7 @@
 		"@fontsource/inter": "5.3.1",
 		"harfbuzzjs": "0.10.3",
 		"hono": "5.0.1",
-		"satori": "0.35.1"
+		"satori": "0.64.3"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-plugin": "1.11.3",
