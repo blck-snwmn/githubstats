@@ -61,6 +61,9 @@ jobs:
     - name: Check format
       run: pnpm run fmt:check
 
+    - name: Check glyph table is up to date
+      run: pnpm run glyphs:check
+
   test:
     runs-on: ubuntu-latest
     steps:
