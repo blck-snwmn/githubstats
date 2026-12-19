@@ -23,6 +23,8 @@ pnpm run fmt           # Apply oxfmt formatting
 pnpm run test          # Run all tests
 pnpm run test:watch    # Watch mode for development
 pnpm run test src/features/recent-repos/components/RecentReposStats.test.tsx  # Run single test file
+pnpm run test:visual   # Compare the 4 cards with baseline PNGs (tests/visual/__baselines__)
+pnpm run test:visual:update  # Accept intended visual changes by rewriting the baselines
 
 # Deployment
 pnpm run deploy        # Deploy to Cloudflare Workers
