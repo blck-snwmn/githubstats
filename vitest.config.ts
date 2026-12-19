@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitest/config';
-import { resolve } from 'node:path';
 import { woffDataPlugin } from './tests/woff-data-plugin';
 
 export default defineConfig({
@@ -23,7 +22,6 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'@': '/src',
-			'satori/yoga.wasm': resolve(process.cwd(), 'src/test-utils/yoga-wasm.ts'),
 		},
 	},
 });

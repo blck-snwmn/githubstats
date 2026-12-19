@@ -1,9 +1,5 @@
 import { vi } from "vitest";
 
-export const mockSatori = vi.fn().mockImplementation(async (_element, _options) => {
-  return "<svg>mocked svg content</svg>";
-});
-
 export function validateSvgString(svg: string): boolean {
   return svg.startsWith("<svg") && svg.endsWith("</svg>");
 }
@@ -25,12 +21,6 @@ export function extractSvgContent(svg: string): {
 }
 
 export const mockFontArrayBuffer = new ArrayBuffer(8);
-
-export function setupSatoriMock() {
-  vi.mock("satori", () => ({
-    default: mockSatori,
-  }));
-}
 
 export function setupFetchMock() {
   globalThis.fetch = vi.fn().mockResolvedValue(new Response(mockFontArrayBuffer));

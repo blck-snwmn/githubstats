@@ -6,7 +6,7 @@ GitHub language statistics SVG generator built with Cloudflare Workers.
 
 - 📊 Four statistics views: language usage, recent repos, recent languages, weekly activity
 - ⚡ Cloudflare Workers Cache with stale-while-revalidate
-- 🎨 SVG generation with React + Satori
+- 🎨 SVG generation with Hono JSX + Takumi
 - 🚀 Edge deployment on Cloudflare Workers
 
 ## Quick Start

@@ -51,10 +51,8 @@ export function RecentReposStats({ repositories }: RecentReposStatsProps) {
   const timeStyle: CSSProperties = {
     color: colors.text.secondary,
     fontSize: fonts.size.small,
-    fontVariantNumeric: "tabular-nums",
     flexShrink: 0,
     width: "116px",
-    textAlign: "right",
   };
 
   return (

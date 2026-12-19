@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { generateSVG } from "./svg-generator";
-import type { SatoriSVGOptions } from "./svg-generator";
+import type { SVGOptions } from "./svg-generator";
 import { getTestFontData } from "../../test-utils/font-helper";
 
 const createTestComponent = (content: string) => (
@@ -26,7 +26,7 @@ describe("generateSVG", () => {
   });
 
   it("should generate valid SVG with proper structure", async () => {
-    const options: SatoriSVGOptions = {
+    const options: SVGOptions = {
       width: 400,
       height: 200,
       fonts: {
@@ -75,7 +75,7 @@ describe("generateSVG", () => {
   });
 
   it("should generate different SVG for different content", async () => {
-    const options: SatoriSVGOptions = {
+    const options: SVGOptions = {
       width: 200,
       height: 100,
       fonts: {
@@ -140,7 +140,7 @@ describe("generateSVG", () => {
   });
 
   it("should handle edge case dimensions", async () => {
-    const options: SatoriSVGOptions = {
+    const options: SVGOptions = {
       width: 1,
       height: 1,
       fonts: {

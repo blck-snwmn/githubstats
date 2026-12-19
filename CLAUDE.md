@@ -38,7 +38,7 @@ pnpm run deploy        # Deploy to Cloudflare Workers
 ### Request Flow
 1. **Entry** (`src/index.ts`): Hono router receives request at `/stats/*`
 2. **Data Fetching** (`src/services/github/client.ts`): GraphQL queries to GitHub API
-3. **SVG Generation** (`src/shared/lib/svg-generator.ts`): React → Satori → SVG conversion
+3. **SVG Generation** (`src/shared/lib/svg-generator.ts`): Hono JSX → Takumi → SVG conversion
 4. **Response Caching**: `Cache-Control: public, max-age=300, stale-while-revalidate=1209600`
 
 ### Workers Cache
@@ -75,7 +75,7 @@ src/
 │   │   ├── Card/           # Base card wrapper
 │   │   └── ProgressBar/    # Progress visualization
 │   ├── lib/                 # Core libraries
-│   │   ├── svg-generator.ts # Satori integration
+│   │   ├── svg-generator.ts # Takumi integration
 │   │   ├── font-loader.ts  # Font management
 │   │   └── colors.ts       # Color schemes
 │   └── utils/               # Helper functions
@@ -86,12 +86,12 @@ src/
 ### Component Architecture
 Each feature follows a consistent pattern:
 - **api.ts**: GitHub GraphQL queries specific to the feature
-- **generator.tsx**: SVG generation logic using Satori
+- **generator.tsx**: SVG generation logic using Takumi
 - **components/**: React components for rendering
 
 All components use shared utilities:
 - `Card` component for consistent dark theme wrapper
-- `svg-generator.ts` for Satori rendering logic
+- `svg-generator.ts` for Takumi rendering logic
 - `font-loader.ts` for Inter font caching
 
 ### GitHub API Integration
