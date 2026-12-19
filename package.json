@@ -24,7 +24,7 @@
 	},
 	"dependencies": {
 		"@fontsource/inter": "5.3.2",
-		"hono": "5.0.1",
+		"hono": "5.0.2",
 		"takumi-js": "2.23.2"
 	},
 	"devDependencies": {
