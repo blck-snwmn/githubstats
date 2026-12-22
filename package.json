@@ -36,7 +36,7 @@
 		"@vitest/ui": "5.1.2",
 		"cf": "1.1.0",
 		"jsdom": "31.3.0",
-		"oxfmt": "0.82.0",
+		"oxfmt": "0.83.0",
 		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
 		"pixelmatch": "8.0.0",
