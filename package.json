@@ -28,7 +28,7 @@
 		"takumi-js": "2.23.2"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "1.11.3",
+		"@cloudflare/vitest-plugin": "1.12.1",
 		"@resvg/resvg-js": "2.6.2",
 		"@testing-library/react": "16.3.3",
 		"@types/node": "26.6.12",
