@@ -41,7 +41,7 @@
 		"oxlint-tsgolint": "7.1.2000",
 		"pixelmatch": "8.0.0",
 		"pngjs": "7.0.0",
-		"typescript": "7.0.2",
+		"typescript": "7.1.2",
 		"vitest": "5.1.2",
 		"wrangler": "4.173.1"
 	}
