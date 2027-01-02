@@ -23,7 +23,7 @@
 		"test:coverage": "vitest run --coverage"
 	},
 	"dependencies": {
-		"@fontsource/inter": "5.3.2",
+		"@fontsource/inter": "6.0.0",
 		"hono": "5.0.6",
 		"takumi-js": "2.23.2"
 	},
